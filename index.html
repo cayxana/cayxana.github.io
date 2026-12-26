@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÇAYXANA — Domino, Uzun Nərd və Şaşki</title>
+  <meta name="description" content="Ənənəvi Azərbaycan çayxana ab-havasında onlayn və oflayn Domino (101 və Telefon 365), Uzun Nərd və Şaşki oynayın. Dostlarınızı otağa dəvət edin, yarışın və qazanın!" />
+  <meta property="og:title" content="ÇAYXANA — Domino, Uzun Nərd və Şaşki" />
+  <meta property="og:description" content="Onlayn otaqlar, dost dəvəti, 2v2 və tək-tək modlar, gündəlik mükafatlar və canlı reaksiyalar." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#072116" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #051810;
+      --bg-felt: #0a2d1f;
+      --bg-card: rgba(12, 43, 30, 0.82);
+      --wood: #2a180d;
+      --gold: #d9b15f;
+      --gold-bright: #f4d88c;
+      --gold-soft: rgba(217, 177, 95, 0.22);
+      --emerald: #2ed894;
+      --ivory: #f8f1e1;
+      --muted: #b8c9bf;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(217, 177, 95, 0.16), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(46, 216, 148, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(18, 72, 48, 0.45), transparent 46%),
+        linear-gradient(180deg, #061c13 0%, #09271b 50%, #04140d 100%);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 22, 15, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(217, 177, 95, 0.22);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Cinzel", serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #3c2212, #1f1108);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1c1206;
+      box-shadow: 0 10px 26px rgba(217, 177, 95, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(217, 177, 95, 0.44);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory);
+      border: 1px solid rgba(217, 177, 95, 0.42);
+    }
+
+    .btn-outline:hover {
+      background: rgba(217, 177, 95, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(46, 216, 148, 0.12);
+      border: 1px solid rgba(46, 216, 148, 0.38);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.12;
+      color: var(--gold-bright);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(217, 177, 95, 0.25);
+    }
+
+    /* Hero visual card */
+    .hero-card {
+      position: relative;
+      border-radius: 28px;
+      padding: 34px 28px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(244, 216, 140, 0.2), transparent 60%),
+        linear-gradient(160deg, #103b29 0%, #072016 55%, #1d110a 100%);
+      border: 2px solid rgba(217, 177, 95, 0.55);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 240, 200, 0.25);
+      text-align: center;
+    }
+
+    .hero-sign {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #4b2b16, #281509);
+      border: 1.5px solid var(--gold);
+      font-family: "Cinzel", serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 18px;
+    }
+
+    .hero-card-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .game-pill {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(42, 24, 13, 0.85);
+      border: 1px solid rgba(217, 177, 95, 0.45);
+      font-family: "Cinzel", serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(217, 177, 95, 0.28);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 216, 140, 0.6);
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(217, 177, 95, 0.22), rgba(42, 24, 13, 0.6));
+      border: 1px solid rgba(217, 177, 95, 0.45);
+      margin-bottom: 18px;
+      color: var(--gold-bright);
+      font-size: 1.55rem;
+    }
+
+    .card h3 {
+      font-family: "Cinzel", serif;
+      font-size: 1.28rem;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+      color: var(--ivory);
+    }
+
+    .card ul li::before {
+      content: "✦";
+      color: var(--emerald);
+      margin-right: 8px;
+      font-size: 0.78rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-box {
+      background: rgba(8, 30, 21, 0.76);
+      border: 1px solid rgba(217, 177, 95, 0.18);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+
+    .feature-box h4 {
+      font-size: 1.04rem;
+      color: var(--ivory);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-box p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: rgba(12, 43, 30, 0.7);
+      border: 1px solid rgba(217, 177, 95, 0.24);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1c1206;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .step-card h4 {
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+      font-size: 1.06rem;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      border-radius: 26px;
+      padding: 46px 32px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(244, 216, 140, 0.22), transparent 65%),
+        linear-gradient(145deg, #123e2c, #071e15);
+      border: 1.5px solid rgba(217, 177, 95, 0.48);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-banner h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 26px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(217, 177, 95, 0.2);
+      padding: 34px 0 42px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 44px;
+        text-align: center;
+      }
+
+      .hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-chips {
+        justify-content: center;
+      }
+
+      .games-grid,
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-badge">
+          <!-- İstəsəniz bura öz ikon faylınızı qoyun: <img src="icon.png" alt="ÇAYXANA" /> -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 4h8l-1 4c0 1.4 1.2 2.7 1.2 4.5C16.2 15.8 14.3 18 12 18s-4.2-2.2-4.2-5.5C7.8 10.7 9 9.4 9 8L8 4Z" fill="#d97724" stroke="#f4d88c" stroke-width="1.4"/>
+            <path d="M6 19.5h12" stroke="#f4d88c" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>ÇAYXANA</span>
+      </a>
+      <nav class="nav-links" aria-label="Əsas menyu">
+        <a href="#oyunlar">Oyunlar</a>
+        <a href="#xususiyyetler">Xüsusiyyətlər</a>
+        <a href="#nece-baslamali">Necə başlamalı</a>
+        <a href="#elaqe">Əlaqə</a>
+      </nav>
+      <!-- Google Play linkini dəyişin və ya aktiv olduqda saxlayın -->
+      <a class="btn btn-primary nav-cta" href="https://play.google.com/store/apps/details?id=com.huseynoff.cayxana" target="_blank" rel="noopener noreferrer">
+        Yüklə
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">Android üçün stolüstü oyun salonu</div>
+        <h1>Ənənəvi Çayxana ab-havası telefonunda</h1>
+        <p class="hero-sub">
+          <strong>ÇAYXANA</strong> ilə dostlarınla və ya ağıllı botlara qarşı <strong>Domino (101 və Telefon 365)</strong>, <strong>Uzun Nərd</strong> və <strong>Şaşki</strong> oyna. Otaq yarat, dostlarını dəvət et, mükafatlar qazan və masanın ustası ol!
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.huseynoff.cayxana" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.6 2.2c-.3.3-.6.8-.6 1.4v16.8c0 .6.3 1.1.6 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1zm12.6 12.6-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2-.1 0zm-3.2-3.2L4.1 20.5c.4.4 1.1.5 1.9 0l10.2-5.8-3.2-3.1zm0-3.2 3.2-3.1L6 2.5c-.8-.5-1.5-.4-1.9 0l8.9 5.9z"/>
+            </svg>
+            Google Play-dən yüklə
+          </a>
+          <a class="btn btn-outline" href="#oyunlar">Oyunlara bax</a>
+        </div>
+        <div class="hero-chips">
+          <span class="chip">Onlayn və Oflayn</span>
+          <span class="chip">2v2 Para və Tək-tək</span>
+          <span class="chip">Dost dəvət sistemi</span>
+          <span class="chip">AZ • TR • EN • RU</span>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="hero-sign">ÇAYXANA</div>
+        <div class="hero-art">
+          <!-- İstəsəniz buranı öz böyük oyun ikonunuzla əvəz edin: <img src="icon.png" alt="ÇAYXANA" style="width:210px;border-radius:36px;border:2px solid #d9b15f;" /> -->
+          <svg width="260" height="190" viewBox="0 0 260 190" fill="none" aria-label="Çayxana simvolu: armudu stəkan, domino daşı və nərd zəri">
+            <!-- Sol domino daşı -->
+            <g transform="rotate(-14 54 118)">
+              <rect x="24" y="72" width="56" height="92" rx="10" fill="#f8f1e1" stroke="#d9b15f" stroke-width="2.2"/>
+              <line x1="30" y1="118" x2="74" y2="118" stroke="#6f5a3f" stroke-width="2"/>
+              <circle cx="38" cy="86" r="4" fill="#1b140d"/><circle cx="66" cy="86" r="4" fill="#1b140d"/>
+              <circle cx="38" cy="104" r="4" fill="#1b140d"/><circle cx="66" cy="104" r="4" fill="#1b140d"/>
+              <circle cx="52" cy="95" r="4" fill="#1b140d"/>
+              <circle cx="38" cy="133" r="4" fill="#1b140d"/><circle cx="66" cy="147" r="4" fill="#1b140d"/>
+              <circle cx="52" cy="140" r="4" fill="#1b140d"/>
+            </g>
+            <!-- Buxar -->
+            <path d="M120 34c-6-9 4-14 0-24M132 32c-5-8 5-13 1-22M144 36c-5-7 3-12 0-20" stroke="#f4d88c" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Nəlbəki -->
+            <ellipse cx="130" cy="150" rx="52" ry="14" fill="#f8f1e1" stroke="#d9b15f" stroke-width="2"/>
+            <ellipse cx="130" cy="148" rx="34" ry="8" fill="#1a5c44"/>
+            <!-- Armudu stəkan -->
+            <path d="M106 46h48l-6 26c-2 10 9 20 9 38 0 21-12 37-27 37s-27-16-27-37c0-18 11-28 9-38l-6-26Z" fill="rgba(255,244,220,0.18)" stroke="#f4d88c" stroke-width="2.4"/>
+            <path d="M109 62h42l-4 13c-2 9 8 19 8 34 0 18-11 33-25 33s-25-15-25-33c0-15 10-25 8-34l-4-13Z" fill="url(#teaGrad)"/>
+            <path d="M114 54c4 1 28 1 32 0" stroke="#fff3d1" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+            <!-- Sağ zər -->
+            <g transform="rotate(14 206 116)">
+              <rect x="176" y="84" width="60" height="60" rx="12" fill="#f8f1e1" stroke="#d9b15f" stroke-width="2.2"/>
+              <circle cx="192" cy="100" r="4.5" fill="#1b140d"/>
+              <circle cx="220" cy="100" r="4.5" fill="#1b140d"/>
+              <circle cx="206" cy="114" r="4.5" fill="#1b140d"/>
+              <circle cx="192" cy="128" r="4.5" fill="#1b140d"/>
+              <circle cx="220" cy="128" r="4.5" fill="#1b140d"/>
+            </g>
+            <defs>
+              <linearGradient id="teaGrad" x1="130" y1="62" x2="130" y2="142" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c95b14"/>
+                <stop offset="0.55" stop-color="#8d2a08"/>
+                <stop offset="1" stop-color="#4e1303"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="hero-card-tags">
+          <span class="game-pill">DOMİNO</span>
+          <span class="game-pill">NƏRD</span>
+          <span class="game-pill">ŞAŞKİ</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="oyunlar" class="container">
+      <div class="section-head reveal">
+        <h2>3 klassik oyun bir tətbiqdə</h2>
+        <p>İstər sürətli oflayn məşq, istərsə də dostlarla gərgin onlayn masa — hamısı ÇAYXANA-da.</p>
+      </div>
+      <div class="games-grid">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🀱</div>
+          <h3>Domino</h3>
+          <p>Klassik <strong>101</strong> və sevimli <strong>Telefon 365</strong> qaydaları ilə real çayxana oyunu.</p>
+          <ul>
+            <li>2 nəfərlik, 3 və 4 nəfərlik tək-tək mod</li>
+            <li>4 nəfərlik 2v2 para (komanda) oyunu</li>
+            <li>Telefon 365-də 4 istiqamətli telefon daşı</li>
+            <li>Tam oxunaqlı xal tablosu və canlı smayliklər</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🎲</div>
+          <h3>Uzun Nərd</h3>
+          <p>Ənənəvi taxta lövhə üzərində real zər fizikası və dəqiq gediş qaydaları ilə Uzun Nərd.</p>
+          <ul>
+            <li>Dostlarla canlı onlayn otaqlar</li>
+            <li>Şifrəli (qapalı) və açıq masa seçimi</li>
+            <li>Fərqli çətinlikli oflayn bot rəqib</li>
+            <li>Sürətli gediş işıqlandırması və səs effektləri</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">⛀</div>
+          <h3>Şaşki</h3>
+          <p>Klassik stolüstü strategiya oyunu — təmiz masa, ağıllı rəqib və rahat toxunuş idarəetməsi.</p>
+          <ul>
+            <li>Dəqiq məcburi vurma və damaya çıxma qaydaları</li>
+            <li>Onlayn təkbətək yarışlar</li>
+            <li>Oflayn rejimdə internet olmadan oynamaq</li>
+            <li>Canlı emosiya və reaksiya mübadiləsi</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="xususiyyetler" class="container">
+      <div class="section-head reveal">
+        <h2>Niyə məhz ÇAYXANA?</h2>
+        <p>Oyun təcrübəsini rahat, ədalətli və maraqlı etmək üçün hazırlanan əsas imkanlar.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box reveal">
+          <h4>👥 Dost dəvəti və otaqlar</h4>
+          <p>Açıq və ya şifrəli otaq yarat, gözləmə ekranından eyni anda bir neçə dostuna dəvət göndər.</p>
+        </div>
+        <div class="feature-box reveal">
+          <h4>💰 Ədalətli mükafat bölgüsü</h4>
+          <p>2v2 para oyunlarında ümumi bank (4N) və hər qalibin payı (2N) şəffaf şəkildə hesablanır.</p>
+        </div>
+        <div class="feature-box reveal">
+          <h4>🎁 Gündəlik mükafatlar</h4>
+          <p>Hər gün daxil ol, coin topla, nailiyyətləri aç və masanın görünüşünü fərdiləşdir.</p>
+        </div>
+        <div class="feature-box reveal">
+          <h4>⏱️ Ağıllı əlaqə qoruması</h4>
+          <p>Onlayn oyunda əlaqə kəsildikdə 60 saniyəlik geri sayım işləyir; oflayn oyunlar isə tam fasiləyə alınır.</p>
+        </div>
+        <div class="feature-box reveal">
+          <h4>😄 Canlı smayliklər</h4>
+          <p>Oyun zamanı rəqiblərinə əyləncəli reaksiyalar göndər və çayxana zarafatını yaşa.</p>
+        </div>
+        <div class="feature-box reveal">
+          <h4>🌍 4 dildə interfeys</h4>
+          <p>Azərbaycan, Türk, İngilis və Rus dillərini tam dəstəkləyən rahat menyular.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nece-baslamali" class="container">
+      <div class="section-head reveal">
+        <h2>3 addımda oyuna başla</h2>
+        <p>Bir neçə saniyəyə hesabını aç və ilk masanı qur.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">1</div>
+          <h4>Tətbiqi yüklə</h4>
+          <p>Google Play-dən ÇAYXANA tətbiqini Android telefonuna endir.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">2</div>
+          <h4>Oyunu və modu seç</h4>
+          <p>Domino (101 / Telefon 365), Uzun Nərd və ya Şaşki seç — istəsən oflayn, istəsən onlayn.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">3</div>
+          <h4>Dostlarını çağır</h4>
+          <p>Otaq yarat, dostlarını bir kliklə gözləmə otağına dəvət et və oyundan zövq al!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-banner reveal">
+        <h2>Çay dəmdədir, masa hazırdır!</h2>
+        <p>Dostlarınla klassik stolüstü oyunların dadını yenidən çıxar. İndi yüklə və ilk qələbəni qazan.</p>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.huseynoff.cayxana" target="_blank" rel="noopener noreferrer">
+          ÇAYXANA-nı yüklə
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="elaqe">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> <strong>ÇAYXANA</strong>. Bütün hüquqlar qorunur.</div>
+      <div class="footer-links">
+        <a href="#oyunlar">Oyunlar</a>
+        <a href="#xususiyyetler">Xüsusiyyətlər</a>
+        <!-- Öz e-poçt ünvanınızı və məxfilik siyasəti linkinizi bura yazın -->
+        <a href="mailto:elaqe@cayxana.az">elaqe@cayxana.az</a>
+        <a href="privacy.html">Məxfilik siyasəti</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
