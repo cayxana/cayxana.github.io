@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Məxfilik Siyasəti — ÇAYXANA</title>
+  <meta name="description" content="ÇAYXANA mobil oyunu (Domino, 101, Telefon, 365, Şaşki, Uzun Nərd) üçün rəsmi Məxfilik Siyasəti və məlumat təhlükəsizliyi qaydaları." />
+  <meta name="theme-color" content="#082E1E" />
+
+  <style>
+    /* =====================================================================
+       ÇAYXANA DİZAYN RƏNGLƏRİ (lazım olsa yalnız buradan dəyişin)
+       ===================================================================== */
+    :root {
+      --bg-deep: #051D13;
+      --bg-forest: #082E1E;
+      --felt: #0F5A3B;
+      --walnut-dark: #2B180D;
+      --walnut-mid: #422514;
+      --gold: #D9A84E;
+      --gold-bright: #F3CA73;
+      --gold-soft: rgba(217, 168, 78, 0.22);
+      --ivory: #F7F1E1;
+      --ivory-muted: rgba(247, 241, 225, 0.78);
+      --ivory-dim: rgba(247, 241, 225, 0.58);
+      --card-bg: rgba(8, 46, 30, 0.72);
+      --card-bg-strong: rgba(5, 29, 19, 0.88);
+      --mint: #56E39F;
+      --crimson: #E06C6C;
+      --radius: 18px;
+      --max-w: 980px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(23, 116, 77, 0.35), transparent 45%),
+        radial-gradient(circle at 82% 8%, rgba(217, 168, 78, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(43, 24, 13, 0.55), transparent 55%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-forest) 50%, #04150E 100%);
+      background-attachment: fixed;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: var(--gold-bright); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.85; text-decoration: underline; }
+
+    /* ===== YUXARI BAŞLIQ (HEADER) ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 29, 19, 0.88);
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+      text-decoration: none !important;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--walnut-mid), var(--walnut-dark));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--gold-soft);
+      background: rgba(15, 90, 59, 0.35);
+      color: var(--ivory);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      text-decoration: none !important;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: rgba(15, 90, 59, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1B1209;
+      border-color: var(--gold-bright);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #F8D98F, #DFB158);
+      color: #1B1209;
+    }
+
+    /* ===== HERO ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(15, 90, 59, 0.42), rgba(43, 24, 13, 0.42));
+      border: 1px solid rgba(217, 168, 78, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      margin-bottom: 26px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(217, 168, 78, 0.14);
+      border: 1px solid var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 18px;
+      color: var(--ivory-muted);
+      font-size: 1rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .meta-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--gold-soft);
+      color: var(--ivory-muted);
+    }
+
+    .meta-pill strong { color: var(--gold-bright); }
+
+    /* ===== MÜNDƏRİCAT ===== */
+    .toc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .toc-card h2 {
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px 16px;
+      list-style: none;
+    }
+
+    .toc-grid a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--ivory-muted);
+      background: rgba(5, 29, 19, 0.45);
+      border: 1px solid transparent;
+      text-decoration: none !important;
+      transition: all 0.15s;
+    }
+
+    .toc-grid a:hover {
+      color: var(--gold-bright);
+      border-color: var(--gold-soft);
+      background: rgba(15, 90, 59, 0.38);
+    }
+
+    /* ===== SİYASƏT BÖLMƏLƏRİ ===== */
+    section.policy-section {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      scroll-margin-top: 86px;
+    }
+
+    section.policy-section h2 {
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(217, 168, 78, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1B1209;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    }
+
+    section.policy-section h3 {
+      font-size: 1rem;
+      color: var(--ivory);
+      margin: 16px 0 6px;
+    }
+
+    section.policy-section p {
+      color: var(--ivory-muted);
+      margin-bottom: 10px;
+    }
+
+    ul.policy-list {
+      margin: 8px 0 12px 20px;
+      color: var(--ivory-muted);
+    }
+
+    ul.policy-list li {
+      margin-bottom: 7px;
+    }
+
+    ul.policy-list li strong {
+      color: var(--ivory);
+    }
+
+    /* ===== MƏLUMAT QUTULARI ===== */
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(5, 29, 19, 0.65);
+      border-left: 4px solid var(--gold);
+      color: var(--ivory-muted);
+      font-size: 0.94rem;
+    }
+
+    .callout.safe { border-left-color: var(--mint); }
+    .callout.warn { border-left-color: var(--crimson); }
+    .callout strong { color: var(--ivory); }
+
+    /* ===== CƏDVƏL ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(217, 168, 78, 0.14);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(43, 24, 13, 0.72);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    td { color: var(--ivory-muted); }
+    tr:last-child td { border-bottom: none; }
+
+    /* ===== ƏLAQƏ ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card-bg-strong);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .contact-box .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--ivory-dim);
+      margin-bottom: 4px;
+    }
+
+    .contact-box .value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      word-break: break-word;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      text-align: center;
+      color: var(--ivory-dim);
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(217, 168, 78, 0.16);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    /* ===== YUXARI ÇIX ===== */
+    #backToTop {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: rgba(8, 46, 30, 0.92);
+      color: var(--gold-bright);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ===== ÇAP (PRINT / PDF) ===== */
+    @media print {
+      body { background: #fff; color: #111; }
+      .topbar, .toc-card, .nav-actions, #backToTop { display: none !important; }
+      section.policy-section, .hero, .callout, .contact-box {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+      }
+      section.policy-section h2, .sec-num, .meta-pill strong, .contact-box .value, a {
+        color: #111 !important;
+      }
+      section.policy-section p, ul.policy-list, td, .hero p { color: #222 !important; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 20px 14px 56px; }
+      section.policy-section { padding: 18px 16px; }
+      .hero { padding: 26px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       MƏRKƏZİ AYARLAR (Gələcəkdə YALNIZ bu bloku redaktə edin!)
+       Bütün səhifədəki ad, e-poçt, tarix və linklər avtomatik yenilənəcək.
+       ===================================================================== -->
+  <script>
+    const POLICY_CONFIG = {
+      appName: "ÇAYXANA",
+      gamesList: "Domino (Klassik, 101, Telefon, 365), Şaşki, Uzun Nərd",
+      packageName: "com.huseynoff.cayxana",
+      developerName: "Studio Huseynoff",
+      contactEmail: "studiohuseynoff@gmail.com",
+      websiteUrl: "index.html",
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.huseynoff.cayxana",
+      effectiveDate: "26 Dekabr 2026",
+      lastUpdated: "26 Dekabr 2026",
+      minAge: "13",
+      copyrightYear: "2026"
+    };
+  </script>
+
+  <!-- ===== ÜST PANEL ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" data-link="websiteUrl">
+        <span class="brand-badge" aria-hidden="true">☕</span>
+        <span data-field="appName">ÇAYXANA</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn" href="index.html" data-link="websiteUrl">← Ana səhifə</a>
+        <button class="btn btn-gold" type="button" onclick="window.print()">🖨️ Çap et / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <span class="hero-tag">Rəsmi Hüquqi Sənəd</span>
+      <h1>Məxfilik Siyasəti</h1>
+      <p>
+        Bu səhifə <strong data-field="appName">ÇAYXANA</strong> mobil oyununda
+        (<span data-field="gamesList">Domino, 101, Telefon, 365, Şaşki, Uzun Nərd</span>)
+        istifadəçi məlumatlarının necə toplandığını, istifadə edildiyini, qorunduğunu və silindiyini ətraflı izah edir.
+      </p>
+      <div class="meta-row">
+        <span class="meta-pill">Qüvvəyə minmə: <strong data-field="effectiveDate">26 Dekabr 2026</strong></span>
+        <span class="meta-pill">Son yenilənmə: <strong data-field="lastUpdated">26 Dekabr 2026</strong></span>
+        <span class="meta-pill">Paket ID: <strong data-field="packageName">com.huseynoff.cayxana</strong></span>
+      </div>
+    </div>
+
+    <!-- ===== MÜNDƏRİCAT (Bölmə əlavə etsəniz bura da 1 sətir artırın) ===== -->
+    <nav class="toc-card" aria-label="Mündəricat">
+      <h2>Mündəricat</h2>
+      <ul class="toc-grid">
+        <li><a href="#s1">1. Ümumi Məlumat</a></li>
+        <li><a href="#s2">2. Topladığımız Məlumatlar</a></li>
+        <li><a href="#s3">3. Tətbiq İcazələri</a></li>
+        <li><a href="#s4">4. Məlumatların İstifadə Məqsədi</a></li>
+        <li><a href="#s5">5. Üçüncü Tərəf Xidmətləri</a></li>
+        <li><a href="#s6">6. Reklam və Ödənişlər</a></li>
+        <li><a href="#s7">7. Virtual Coin Qaydaları</a></li>
+        <li><a href="#s8">8. Saxlama Müddəti və Təmizlik</a></li>
+        <li><a href="#s9">9. Təhlükəsizlik Tədbirləri</a></li>
+        <li><a href="#s10">10. Hesabın və Məlumatların Silinməsi</a></li>
+        <li><a href="#s11">11. İstifadəçi Hüquqları</a></li>
+        <li><a href="#s12">12. Uşaqların Məxfiliyi</a></li>
+        <li><a href="#s13">13. Siyasətdə Dəyişikliklər</a></li>
+        <li><a href="#s14">14. Əlaqə</a></li>
+      </ul>
+    </nav>
+
+    <!-- ====== BÖLMƏ 1: ÜMUMİ MƏLUMAT ====== -->
+    <section class="policy-section" id="s1">
+      <h2><span class="sec-num">1</span> Ümumi Məlumat</h2>
+      <p>
+        Bu Məxfilik Siyasəti <strong data-field="developerName">Studio Huseynoff</strong> tərəfindən hazırlanan
+        <strong data-field="appName">ÇAYXANA</strong> Android tətbiqinə (paket adı:
+        <code data-field="packageName">com.huseynoff.cayxana</code>) şamil edilir.
+      </p>
+      <p>
+        Tətbiqi quraşdırmaqla və ya istifadə etməklə bu Məxfilik Siyasətində göstərilən şərtlər ilə razılaşmış olursunuz.
+        Hər hansı sualınız və ya razılığınızı geri götürmək istəyiniz olduqda
+        <a data-email="contactEmail" href="mailto:studiohuseynoff@gmail.com">studiohuseynoff@gmail.com</a>
+        ünvanına yaza bilərsiniz.
+      </p>
+      <div class="callout safe">
+        <strong>Əsas prinsipimiz:</strong> Şəxsi məlumatlarınız heç vaxt üçüncü tərəflərə <strong>satılmır</strong>
+        və oyunun işləməsi üçün zəruri olmayan heç bir məlumat toplanmır.
+      </div>
+    </section>
+    <!-- ====== /BÖLMƏ 1 ====== -->
+
+    <!-- ====== BÖLMƏ 2: TOPLADIĞIMIZ MƏLUMATLAR ====== -->
+    <section class="policy-section" id="s2">
+      <h2><span class="sec-num">2</span> Topladığımız Məlumatlar</h2>
+      <p>İstifadə etdiyiniz oyun rejimindən (oflayn və ya onlayn) asılı olaraq aşağıdakı məlumatlar işlənə bilər:</p>
+
+      <h3>2.1. Hesab və Giriş Məlumatları (Google Sign-In / Firebase Auth)</h3>
+      <ul class="policy-list">
+        <li><strong>Firebase UID və Google Hesab ID:</strong> Hesabınızı təhlükəsiz şəkildə tanımaq və oyun tərəqqinizi buludda saxlamaq üçün.</li>
+        <li><strong>E-poçt ünvanı (`@gmail.com`):</strong> Yalnız şəxsi profil sənədinizdə qorunur; digər oyunçulara, liderlər cədvəlində və ictimai profildə <strong>heç vaxt göstərilmir</strong>.</li>
+      </ul>
+
+      <h3>2.2. Oyunçu Profili və Oyun Statistikaları</h3>
+      <ul class="policy-list">
+        <li><strong>İstifadəçi adı (Nickname) və Avatar ID:</strong> Digər oyunçulara görünən ictimai profil və təkrar adların qarşısını almaq üçün rezervasiya qeydi.</li>
+        <li><strong>Oyun göstəriciləri:</strong> Səviyyə (level), XP, virtual coin balansı, qələbə/məğlubiyyət sayı, xallar, reytinq, qələbə seriyası, gündəlik missiya və nailiyyətlər (`achievements`), açılmış/seçilmiş masa və daş dizayn ID-ləri.</li>
+      </ul>
+
+      <h3>2.3. Onlayn Oyun və Sosial Funksiyalar</h3>
+      <ul class="policy-list">
+        <li><strong>Otaq məlumatları:</strong> Aktiv oyun vəziyyəti, növbə, xallar, oyun nəticəsi və müvəqqəti əlaqə siqnalı (heartbeat). Şəxsi (PIN-li) otaqlarda PIN kodu açıq formada deyil, <strong>duzlanmış SHA-256 hash</strong> kimi oxunmaz alt-sənəddə saxlanılır.</li>
+        <li><strong>Dostluq və dəvətlər:</strong> Dostluq sorğuları, qəbul edilmiş dostluq əlaqələri, otaq dəvətləri və onlayn status (`online`, oyunda olub-olmamaq, son görünmə vaxtı).</li>
+        <li><strong>Oyun içi smaylik reaksiyaları:</strong> Otaq sənədində yalnız ən son göndərilən qısa reaksiya (UID, smaylik kodu, ID) saxlanılır və növbəti reaksiya ilə üzərindən yazılır. Tətbiqdə səsli/yazılı çat qeydiyyatı aparılmır.</li>
+      </ul>
+
+      <h3>2.4. Bildirişlər (Push Notifications)</h3>
+      <ul class="policy-list">
+        <li><strong>FCM cihaz tokeni:</strong> Bildirişlərin çatdırılması üçün hash-lənmiş ID altında saxlanılır (tətbiq versiyası, platforma `android`, seçilmiş dil kodu ilə birlikdə).</li>
+        <li><strong>Oxunma/silmə statusu:</strong> Hansı bildirişləri oxuduğunuz və ya bağladığınız qeyd olunur.</li>
+      </ul>
+
+      <h3>2.5. Cihazda Yerli Saxlanılan Məlumatlar</h3>
+      <ul class="policy-list">
+        <li>Səs, musiqi, vibrasiya, dil seçimləri, keşlənmiş bildiriş qeydləri və oflayn oyun vəziyyəti cihazınızda (Room / DataStore) saxlanılır.</li>
+        <li>Android sistem ehtiyat nüsxələmə funksiyası (`allowBackup`) aktiv olduğu üçün cihaz ayarlarınıza uyğun olaraq yerli ayarlar Google hesabınızın Android backup xidmətinə düşə bilər.</li>
+      </ul>
+
+      <h3>2.6. Şikayət və Moderasiya Müraciətləri</h3>
+      <ul class="policy-list">
+        <li>Bir oyunçu digər oyunçunu şikayət etdikdə (məsələn, uyğunsuz istifadəçi adı), şikayət edənin UID/adı (istəyə bağlı e-poçtu), şikayət olunan istifadəçi və şikayət səbəbi yalnız geliştiricinin yoxlaması üçün qapalı (yazılış-yalnız) bazaya göndərilir.</li>
+      </ul>
+
+      <h3>2.7. Referral (Dəvət) Məlumatları</h3>
+      <ul class="policy-list">
+        <li>Google Play Install Referrer mexanizmi ilə tətbiqi dəvət linki vasitəsilə quraşdırdığınız halda bonus virtual coin vermək üçün dəvət edən istifadəçi ID-si (`ref=...`) bir dəfə yoxlanılır.</li>
+      </ul>
+    </section>
+    <!-- ====== /BÖLMƏ 2 ====== -->
+
+    <!-- ====== BÖLMƏ 3: TƏTBİQ İCAZƏLƏRİ ====== -->
+    <section class="policy-section" id="s3">
+      <h2><span class="sec-num">3</span> Tətbiq İcazələri</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>İcazə</th>
+              <th>Növ</th>
+              <th>İstifadə Məqsədi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Standart</td>
+              <td>Onlayn oyun otaqları, Google giriş, bildirişlər, reklam və Google Play alışları.</td>
+            </tr>
+            <tr>
+              <td><code>ACCESS_NETWORK_STATE</code></td>
+              <td>Standart</td>
+              <td>İnternet bağlantısının olub-olmamasını yoxlamaq və kəsinti xəbərdarlığını göstərmək.</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>Standart</td>
+              <td>Gediş, zər atma və növbə bildirişləri üçün yüngül haptik əks-əlaqə.</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>İstəyə bağlı (Android 13+)</td>
+              <td>Yeniliklər, turnirlər və oyun bildirişlərini göstərmək (istənilən vaxt cihaz ayarlarından bağlana bilər).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout safe">
+        <strong>Toplamadığımız icazələr:</strong> <span data-field="appName">ÇAYXANA</span> kamera, mikrofon, dəqiq GPS yerləşmə,
+        kontaktlar (telefon kitabçası), SMS, zəng tarixçəsi və ya qalereya/fayl oxuma icazələri <strong>tələb etmir</strong>.
+      </div>
+    </section>
+    <!-- ====== /BÖLMƏ 3 ====== -->
+
+    <!-- ====== BÖLMƏ 4: İSTİFADƏ MƏQSƏDİ ====== -->
+    <section class="policy-section" id="s4">
+      <h2><span class="sec-num">4</span> Məlumatların İstifadə Məqsədi</h2>
+      <ul class="policy-list">
+        <li>Oflayn və onlayn çoxoyunçulu (Domino, 101, Telefon, 365, Şaşki, Uzun Nərd) oyun prosesini idarə etmək;</li>
+        <li>Hesab yaratmaq, təkrar istifadəçi adlarının qarşısını almaq və tərəqqini cihazlar arasında sinxronlaşdırmaq;</li>
+        <li>Liderlər cədvəlini, dostluq sistemini, gündəlik mükafatları və nailiyyətləri təmin etmək;</li>
+        <li>Ədalətli oyunu qorumaq, fırıldaqçılıq, spam və şikayət olunan pozuntuların qarşısını almaq;</li>
+        <li>İnternet kəsintisi və ya ekran sönməsi zamanı 60 saniyəlik geri dönmə mexanizmini işlətmək;</li>
+        <li>Push bildirişləri, mükafatlı reklamları və könüllü tətbiqdaxili alışları təmin etmək;</li>
+        <li>Texniki xətaları diaqnostika etmək və oyun keyfiyyətini yaxşılaşdırmaq.</li>
+      </ul>
+    </section>
+    <!-- ====== /BÖLMƏ 4 ====== -->
+
+    <!-- ====== BÖLMƏ 5: ÜÇÜNCÜ TƏRƏF XİDMƏTLƏRİ ====== -->
+    <section class="policy-section" id="s5">
+      <h2><span class="sec-num">5</span> Üçüncü Tərəf Xidmətləri</h2>
+      <p>
+        Tətbiqin etibarlı işləməsi üçün aşağıdakı rəsmi Google xidmətlərindən istifadə olunur.
+        Bu xidmətlər öz məxfilik siyasətlərinə uyğun olaraq texniki məlumatları emal edə bilər:
+      </p>
+      <ul class="policy-list">
+        <li><strong>Google Sign-In / Credential Manager:</strong> Hesab doğrulaması.</li>
+        <li><strong>Firebase Authentication:</strong> Təhlükəsiz istifadəçi sessiyalarının idarə olunması.</li>
+        <li><strong>Cloud Firestore:</strong> Oyun profili, dostluq, liderlər cədvəli və onlayn otaq verilənlərinin saxlanması.</li>
+        <li><strong>Firebase Cloud Messaging (FCM):</strong> Push bildirişlərin çatdırılması.</li>
+        <li><strong>Google AdMob:</strong> Könüllü mükafatlı video reklamların göstərilməsi.</li>
+        <li><strong>Google Play Billing:</strong> Könüllü virtual coin paketləri və gələcək "Reklamları sil" alışlarının icrası.</li>
+        <li><strong>Google Play Install Referrer:</strong> Dəvət (referral) bonuslarının düzgün hesablanması.</li>
+      </ul>
+      <p>
+        Ətraflı məlumat üçün:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Məxfilik Siyasəti</a> ·
+        <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Məxfilik və Təhlükəsizlik</a>
+      </p>
+    </section>
+    <!-- ====== /BÖLMƏ 5 ====== -->
+
+    <!-- ====== BÖLMƏ 6: REKLAM VƏ ÖDƏNİŞLƏR ====== -->
+    <section class="policy-section" id="s6">
+      <h2><span class="sec-num">6</span> Reklam və Tətbiqdaxili Ödənişlər</h2>
+
+      <h3>6.1. Google AdMob Reklamları</h3>
+      <p>
+        Tətbiqdə istifadəçinin öz istəyi ilə izlədiyi mükafatlı reklamlar (+100 virtual coin) göstərilə bilər.
+        Google AdMob reklamların təqdimatı, tezlik limiti və saxtakarlığın qarşısını almaq üçün
+        <strong>Google Advertising ID</strong>, IP ünvanı (təxmini coğrafi zona üçün), cihaz modeli,
+        əməliyyat sistemi versiyası və reklam qarşılıqlı əlaqə məlumatlarını işləyə bilər.
+      </p>
+      <p>
+        İstənilən vaxt cihazınızda <em>Ayarlar → Google → Reklamlar</em> bölməsindən Advertising ID-ni sıfırlaya və ya
+        fərdiləşdirilmiş reklamları məhdudlaşdıra bilərsiniz.
+      </p>
+
+      <h3>6.2. Google Play Billing (Alış-veriş)</h3>
+      <p>
+        Bütün tətbiqdaxili alışlar (virtual coin paketləri və reklamları silmə seçimi)
+        birbaşa <strong>Google Play</strong> tərəfindən icra olunur.
+        <strong data-field="appName">ÇAYXANA</strong> bank kartı nömrəsi, CVV və ya ödəniş hesabınız kimi
+        maliyyə məlumatlarını <strong>heç vaxt görmür və saxlamır</strong>.
+        Yalnız alınan məhsul ID-si və əlavə edilmiş virtual coin əməliyyatı hesabınızda qeydə alınır.
+      </p>
+    </section>
+    <!-- ====== /BÖLMƏ 6 ====== -->
+
+    <!-- ====== BÖLMƏ 7: VİRTUAL COİN QAYDALARI ====== -->
+    <section class="policy-section" id="s7">
+      <h2><span class="sec-num">7</span> Virtual Valyuta (Coin) Haqqında</h2>
+      <div class="callout warn">
+        <strong>Mühüm qeyd:</strong> <span data-field="appName">ÇAYXANA</span> tətbiqindəki coin-lər yalnız oyun içi
+        əyləncə və vizual əşyalar (masa/daş dizaynları, avatarlar və oyun masaları) üçün nəzərdə tutulmuş
+        <strong>virtual xallardır</strong>. Onların real pul dəyəri yoxdur, real pula çevrilmir, geri çıxarılmır
+        və oyunçular arasında real pul ilə mərc/qumar oynanılmır.
+      </div>
+    </section>
+    <!-- ====== /BÖLMƏ 7 ====== -->
+
+    <!-- ====== BÖLMƏ 8: SAXLAMA MÜDDƏTİ ====== -->
+    <section class="policy-section" id="s8">
+      <h2><span class="sec-num">8</span> Məlumatların Saxlama Müddəti və Avtomatik Təmizlik</h2>
+      <ul class="policy-list">
+        <li><strong>Hesab məlumatları:</strong> Hesabınız aktiv olduğu müddətcə və ya siz onu silənə qədər saxlanılır.</li>
+        <li><strong>Onlayn oyun otaqları:</strong> Şaşki və Nərd oyunlarında hər iki oyunçu mükafatı aldıqda otaq sənədi və şəxsi PIN qıfılı (`/private/lock`) avtomatik olaraq dərhal silinir.</li>
+        <li><strong>Bitmiş/tərk edilmiş otaqlar:</strong> Bütün onlayn otaqlara avtomatik bitmə tarixi (`expireAt`: aktiv otaqlar üçün +24 saat, bitmiş otaqlar üçün +1 saat) yazılır ki, verilənlər bazasında lazımsız məlumat yığılmasın.</li>
+        <li><strong>Şikayət qeydləri:</strong> Təhlükəsizlik və moderasiya yoxlaması bitənə qədər saxlanılır.</li>
+      </ul>
+    </section>
+    <!-- ====== /BÖLMƏ 8 ====== -->
+
+    <!-- ====== BÖLMƏ 9: TƏHLÜKƏSİZLİK ====== -->
+    <section class="policy-section" id="s9">
+      <h2><span class="sec-num">9</span> Məlumatların Təhlükəsizliyi</h2>
+      <ul class="policy-list">
+        <li>Cihazınız ilə serverlər arasında bütün ötürmələr <strong>HTTPS / TLS</strong> şifrələməsi ilə qorunur.</li>
+        <li>Cloud Firestore-da sərt təhlükəsizlik qaydaları tətbiq edilir: hər istifadəçi yalnız öz şəxsi profilini, tokenlərini və bildiriş qeydlərini oxuya/dəyişə bilər.</li>
+        <li>İctimai profillər və liderlər cədvəlində e-poçt ünvanı və ya digər həssas şəxsi məlumatlar saxlanılmır.</li>
+        <li>Şəxsi oyun otaqlarının PIN kodları açıq mətn kimi deyil, duzlanmış SHA-256 hash kimi oxunmaz sənəddə saxlanılır.</li>
+      </ul>
+      <p>
+        Bununla belə, internet üzərindən heç bir ötürmə və ya saxlama metodu 100% risksiz deyil;
+        buna görə Google hesabınızı güclü parol və iki-mərhələli doğrulama ilə qorumağınızı tövsiyə edirik.
+      </p>
+    </section>
+    <!-- ====== /BÖLMƏ 9 ====== -->
+
+    <!-- ====== BÖLMƏ 10: HESABIN SİLİNMƏSİ ====== -->
+    <section class="policy-section" id="s10">
+      <h2><span class="sec-num">10</span> Hesabın və Məlumatların Silinməsi</h2>
+      <p>Siz istənilən vaxt hesabınızı və bütün əlaqəli məlumatlarınızı tam və geri dönməz şəkildə silə bilərsiniz:</p>
+
+      <h3>Üsul 1: Tətbiqin daxilindən (dərhal)</h3>
+      <ul class="policy-list">
+        <li><strong data-field="appName">ÇAYXANA</strong> tətbiqini açın.</li>
+        <li><strong>Profil / Tənzimləmələr</strong> bölməsinə daxil olun.</li>
+        <li><strong>“Hesabı sil”</strong> düyməsini seçin və təsdiqləyin.</li>
+      </ul>
+      <p>
+        Bu əməliyyat profilinizi, istifadəçi adı rezervasiyanızı, liderlər cədvəli qeydinizi, ictimai profilinizi,
+        onlayn statusunuzu, dostluq əlaqələrinizi, gözləyən otaqlarınızı, FCM tokenlərinizi və bildiriş qeydlərinizi bazadan silir.
+      </p>
+
+      <h3>Üsul 2: E-poçt vasitəsilə</h3>
+      <p>
+        Tətbiqə girişiniz yoxdursa, <a data-email="contactEmail" href="mailto:studiohuseynoff@gmail.com">studiohuseynoff@gmail.com</a>
+        ünvanına mövzu hissəsində <strong>“Hesab silmə tələbi — ÇAYXANA”</strong> yazaraq və qeydiyyatdan keçdiyiniz
+        Google e-poçt ünvanınızdan məktub göndərin. Tələbiniz yoxlanıldıqdan sonra məlumatlarınız ən geci <strong>30 gün</strong> ərzində silinir.
+      </p>
+    </section>
+    <!-- ====== /BÖLMƏ 10 ====== -->
+
+    <!-- ====== BÖLMƏ 11: İSTİFADƏÇİ HÜQUQLARI ====== -->
+    <section class="policy-section" id="s11">
+      <h2><span class="sec-num">11</span> İstifadəçi Hüquqları (GDPR və Yerli Qanunvericilik)</h2>
+      <p>Müvafiq məlumatların mühafizəsi qanunvericiliyinə (o cümlədən Azərbaycan Respublikasının “Fərdi məlumatlar haqqında” Qanunu və GDPR prinsiplərinə) uyğun olaraq sizin aşağıdakı hüquqlarınız var:</p>
+      <ul class="policy-list">
+        <li>Haqqınızda saxlanılan məlumatlara baxmaq və surətini tələb etmək;</li>
+        <li>Səhv və ya köhnəlmiş məlumatların düzəldilməsini istəmək;</li>
+        <li>Hesabınızın və şəxsi məlumatlarınızın silinməsini tələb etmək;</li>
+        <li>Məlumatların emalına verdiyiniz razılığı (məsələn, bildiriş icazəsini) istənilən vaxt geri götürmək;</li>
+        <li>Hüquqlarınızla bağlı şikayətinizi birbaşa bizə və ya müvafiq nəzarət orqanına bildirmək.</li>
+      </ul>
+    </section>
+    <!-- ====== /BÖLMƏ 11 ====== -->
+
+    <!-- ====== BÖLMƏ 12: UŞAQLARIN MƏXFİLİYİ ====== -->
+    <section class="policy-section" id="s12">
+      <h2><span class="sec-num">12</span> Uşaqların Məxfiliyi</h2>
+      <p>
+        <strong data-field="appName">ÇAYXANA</strong> <strong data-field="minAge">13</strong> yaşdan kiçik uşaqlar üçün
+        nəzərdə tutulmayıb və biz bilərəkdən bu yaşdan kiçik şəxslərdən fərdi məlumat toplamırıq.
+        Əgər valideyn və ya qəyyum olaraq uşağınızın bizə məlumat təqdim etdiyini düşünürsünüzsə,
+        dərhal <a data-email="contactEmail" href="mailto:studiohuseynoff@gmail.com">studiohuseynoff@gmail.com</a>
+        ünvanına yazın — həmin məlumatlar dərhal silinəcəkdir.
+      </p>
+    </section>
+    <!-- ====== /BÖLMƏ 12 ====== -->
+
+    <!-- ====== BÖLMƏ 13: DƏYİŞİKLİKLƏR ====== -->
+    <section class="policy-section" id="s13">
+      <h2><span class="sec-num">13</span> Məxfilik Siyasətində Dəyişikliklər</h2>
+      <p>
+        Tətbiqə yeni funksiyalar əlavə edildikdə və ya qanuni tələblər dəyişdikdə bu Məxfilik Siyasəti yenilənə bilər.
+        Yenilənmiş versiya bu səhifədə dərc olunduğu andan qüvvəyə minir və səhifənin yuxarısındakı
+        <strong>“Son yenilənmə”</strong> tarixi dəyişdirilir.
+      </p>
+    </section>
+    <!-- ====== /BÖLMƏ 13 ====== -->
+
+    <!-- ====== BÖLMƏ 14: ƏLAQƏ ====== -->
+    <section class="policy-section" id="s14">
+      <h2><span class="sec-num">14</span> Əlaqə Məlumatları</h2>
+      <p>Məxfilik Siyasəti, məlumat silmə tələbləri və ya təhlükəsizlik sualları üçün bizimlə əlaqə saxlayın:</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <div class="label">Geliştirici / Studiya</div>
+          <div class="value" data-field="developerName">Studio Huseynoff</div>
+        </div>
+        <div class="contact-box">
+          <div class="label">E-poçt</div>
+          <div class="value"><a data-email="contactEmail" href="mailto:studiohuseynoff@gmail.com">studiohuseynoff@gmail.com</a></div>
+        </div>
+        <div class="contact-box">
+          <div class="label">Google Play</div>
+          <div class="value"><a data-link="playStoreUrl" href="https://play.google.com/store/apps/details?id=com.huseynoff.cayxana" target="_blank" rel="noopener">ÇAYXANA — Google Play</a></div>
+        </div>
+      </div>
+    </section>
+    <!-- ====== /BÖLMƏ 14 ====== -->
+
+    <!-- =====================================================================
+         YENİ BÖLMƏ ŞABLONU (Gələcəkdə lazım olsa aşağıdakı şərhləri açıb kopyalayın)
+         =====================================================================
+    <section class="policy-section" id="s15">
+      <h2><span class="sec-num">15</span> Yeni Bölmə Başlığı</h2>
+      <p>Buraya yeni mətn yazın...</p>
+      <ul class="policy-list">
+        <li><strong>Bənd 1:</strong> Açıqlama.</li>
+      </ul>
+    </section>
+    ===================================================================== -->
+
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html" data-link="websiteUrl">Ana səhifə</a>
+      <a href="#s10">Hesabın silinməsi</a>
+      <a data-email="contactEmail" href="mailto:studiohuseynoff@gmail.com">Əlaqə</a>
+    </div>
+    <p>© <span data-field="copyrightYear">2026</span> <span data-field="developerName">Studio Huseynoff</span> — <span data-field="appName">ÇAYXANA</span>. Bütün hüquqlar qorunur.</p>
+  </footer>
+
+  <button id="backToTop" type="button" aria-label="Yuxarı qayıt" title="Yuxarı qayıt">↑</button>
+
+  <script>
+    // POLICY_CONFIG dəyərlərini səhifəyə avtomatik tətbiq edir
+    document.querySelectorAll("[data-field]").forEach(el => {
+      const key = el.getAttribute("data-field");
+      if (POLICY_CONFIG[key]) el.textContent = POLICY_CONFIG[key];
+    });
+    document.querySelectorAll("[data-email]").forEach(el => {
+      const key = el.getAttribute("data-email");
+      if (POLICY_CONFIG[key]) {
+        el.textContent = POLICY_CONFIG[key];
+        el.href = "mailto:" + POLICY_CONFIG[key];
+      }
+    });
+    document.querySelectorAll("[data-link]").forEach(el => {
+      const key = el.getAttribute("data-link");
+      if (POLICY_CONFIG[key]) el.href = POLICY_CONFIG[key];
+    });
+    document.title = "Məxfilik Siyasəti — " + POLICY_CONFIG.appName;
+
+    // Yuxarı qayıt düyməsi
+    const backBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backBtn.style.display = window.scrollY > 360 ? "grid" : "none";
+    });
+    backBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
