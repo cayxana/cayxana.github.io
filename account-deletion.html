@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÇAYXANA — Hesab və Məlumatların Silinməsi | Account Deletion</title>
+  <meta name="description" content="ÇAYXANA (Domino, Şaşki, Uzun Nərd) tətbiqində hesabın və şəxsi məlumatların birdəfəlik silinməsi üçün rəsmi səhifə." />
+  <style>
+    :root {
+      --deepest-forest: #051D13;
+      --dark-forest: #082E1E;
+      --emerald-felt: #0F5A3B;
+      --emerald-light: #17744D;
+      --surface-card: #0A2A1C;
+      --surface-elevated: #113626;
+      --walnut-dark: #2B180D;
+      --walnut-wood: #422514;
+      --walnut-highlight: #5C351E;
+      --warm-gold: #D9A84E;
+      --warm-gold-bright: #F3CA73;
+      --warm-gold-dim: #9E762F;
+      --ivory-tile: #F7F1E1;
+      --ivory-muted: #BDD5C8;
+      --crimson-loss: #C94A4A;
+      --crimson-bg: rgba(201, 74, 74, 0.14);
+      --mint-playable: #56E39F;
+      --mint-bg: rgba(86, 227, 159, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(23, 116, 77, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(217, 168, 78, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, var(--dark-forest) 0%, var(--deepest-forest) 100%);
+      color: var(--ivory-tile);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Walnut & Gold Brand Banner */
+    .brand-header {
+      background: linear-gradient(135deg, var(--walnut-dark) 0%, var(--walnut-wood) 55%, var(--walnut-dark) 100%);
+      border: 1.5px solid var(--warm-gold-dim);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 202, 115, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 25%, var(--emerald-light), var(--dark-forest));
+      border: 1.5px solid var(--warm-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--warm-gold-bright);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+      margin-top: 2px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(5, 29, 19, 0.72);
+      border: 1px solid var(--warm-gold-dim);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ivory-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--warm-gold-bright);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(180deg, var(--warm-gold-bright), var(--warm-gold));
+      color: #1F1406;
+      box-shadow: 0 2px 8px rgba(217, 168, 78, 0.35);
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(180deg, rgba(17, 54, 38, 0.88) 0%, rgba(10, 42, 28, 0.96) 100%);
+      border: 1px solid rgba(217, 168, 78, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .card-danger {
+      border-color: rgba(201, 74, 74, 0.55);
+      background: linear-gradient(180deg, rgba(42, 20, 20, 0.55) 0%, rgba(10, 42, 28, 0.96) 100%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--crimson-bg);
+      border: 1px solid rgba(201, 74, 74, 0.55);
+      color: #FFD7D7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--ivory-tile);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--warm-gold-bright);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    p {
+      color: var(--ivory-muted);
+      font-size: 0.96rem;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-pill {
+      background: rgba(5, 29, 19, 0.65);
+      border: 1px solid rgba(217, 168, 78, 0.28);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--warm-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .meta-value {
+      font-size: 0.9rem;
+      color: var(--ivory-tile);
+      font-weight: 600;
+      word-break: break-word;
+      margin-top: 2px;
+    }
+
+    /* Steps */
+    .steps-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(5, 29, 19, 0.55);
+      border: 1px solid rgba(217, 168, 78, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, var(--warm-gold-bright), var(--warm-gold));
+      color: #1F1406;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      color: var(--ivory-tile);
+      font-size: 0.94rem;
+    }
+
+    /* Data Grid */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .data-box {
+      border-radius: 14px;
+      padding: 15px 16px;
+      border: 1px solid;
+    }
+
+    .data-box.deleted {
+      background: var(--mint-bg);
+      border-color: rgba(86, 227, 159, 0.35);
+    }
+
+    .data-box.retained {
+      background: rgba(217, 168, 78, 0.08);
+      border-color: rgba(217, 168, 78, 0.35);
+    }
+
+    .data-box h3 {
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: var(--ivory-tile);
+    }
+
+    .data-box ul {
+      padding-left: 18px;
+      color: var(--ivory-muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--warm-gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      background: rgba(5, 29, 19, 0.82);
+      border: 1.5px solid rgba(217, 168, 78, 0.38);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ivory-tile);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      border-color: var(--warm-gold-bright);
+      box-shadow: 0 0 0 3px rgba(243, 202, 115, 0.18);
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: rgba(189, 213, 200, 0.55);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--crimson-bg);
+      border: 1px solid rgba(201, 74, 74, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--crimson-loss);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-row span {
+      font-size: 0.9rem;
+      color: #FFE4E4;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #DC5959 0%, var(--crimson-loss) 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 215, 215, 0.35);
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 240px;
+      box-shadow: 0 6px 18px rgba(201, 74, 74, 0.32);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(66, 37, 20, 0.85);
+      color: var(--warm-gold-bright);
+      border: 1px solid var(--warm-gold-dim);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 190px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--walnut-highlight);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: var(--mint-bg);
+      border: 1px solid rgba(86, 227, 159, 0.45);
+      color: #D9FFE9;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--crimson-bg);
+      border: 1px solid rgba(201, 74, 74, 0.6);
+      color: #FFD9D9;
+    }
+
+    .direct-email-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+    }
+
+    .direct-email-note a {
+      color: var(--warm-gold-bright);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--ivory-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer a {
+      color: var(--warm-gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+      .brand-header, .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="brand-identity">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Armudu tea glass + classic Domino 6-6 emblem -->
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="10" width="22" height="44" rx="5" fill="#F7F1E1" stroke="#D9A84E" stroke-width="2.5"/>
+            <line x1="9" y1="32" x2="25" y2="32" stroke="#9E762F" stroke-width="2"/>
+            <circle cx="13" cy="18" r="2.2" fill="#141414"/>
+            <circle cx="21" cy="18" r="2.2" fill="#141414"/>
+            <circle cx="13" cy="25" r="2.2" fill="#141414"/>
+            <circle cx="21" cy="25" r="2.2" fill="#141414"/>
+            <circle cx="13" cy="39" r="2.2" fill="#141414"/>
+            <circle cx="21" cy="39" r="2.2" fill="#141414"/>
+            <circle cx="13" cy="46" r="2.2" fill="#141414"/>
+            <circle cx="21" cy="46" r="2.2" fill="#141414"/>
+            <!-- Armudu tea glass -->
+            <path d="M36 16H56C56 22 52 25 53 31C54.5 38 58 42 54 50C52 53.5 49 54 46 54C43 54 40 53.5 38 50C34 42 37.5 38 39 31C40 25 36 22 36 16Z" fill="#7A2D12" stroke="#F3CA73" stroke-width="2.5"/>
+            <path d="M39 24H53" stroke="#F3CA73" stroke-width="1.5" stroke-opacity="0.7"/>
+            <ellipse cx="46" cy="55.5" rx="13" ry="2.5" fill="#D9A84E"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ÇAYXANA</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">Domino • Şaşki • Uzun Nərd</div>
+        </div>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="az">AZ</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </header>
+
+    <!-- Intro / Identity Section -->
+    <section class="card card-danger">
+      <div class="hero-badge" data-i18n="badgeText">Hesabın Birdəfəlik Silinməsi</div>
+      <h1 data-i18n="heroTitle">ÇAYXANA Hesabı və Məlumatların Silinməsi</h1>
+      <p data-i18n="heroDesc">
+        Bu rəsmi səhifə Huseynoff Studio tərəfindən hazırlanmış ÇAYXANA (Domino, Şaşki, Uzun Nərd) tətbiqindəki hesabınızı və əlaqəli məlumatlarınızı birdəfəlik silmək üçün nəzərdə tutulub. Hesabın silinməsi müvəqqəti dondurma deyil — bütün profil məlumatlarınız daimi olaraq silinir.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-pill">
+          <div class="meta-label" data-i18n="metaAppLabel">Tətbiq</div>
+          <div class="meta-value">ÇAYXANA (com.huseynoff.cayxana)</div>
+        </div>
+        <div class="meta-pill">
+          <div class="meta-label" data-i18n="metaDevLabel">Tərtibatçı</div>
+          <div class="meta-value">Huseynoff Studio</div>
+        </div>
+        <div class="meta-pill">
+          <div class="meta-label" data-i18n="metaEmailLabel">Dəstək E-poçtu</div>
+          <div class="meta-value">studiohuseynoff@gmail.com</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Option 1: Instant In-App Deletion -->
+    <section class="card">
+      <h2>
+        <span>⚡</span>
+        <span data-i18n="inAppTitle">1-ci Yol: Tətbiq daxilindən dərhal silmək (Tövsiyə olunur)</span>
+      </h2>
+      <p data-i18n="inAppDesc">
+        Əgər ÇAYXANA telefonunuzda quraşdırılıbsa, hesabınızı heç bir gözləmə olmadan dərhal tətbiqin içindən silə bilərsiniz:
+      </p>
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <span class="step-text" data-i18n="step1">ÇAYXANA tətbiqini açın və hesabınıza (Google) daxil olun.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <span class="step-text" data-i18n="step2">Alt menyudan <strong>Profil</strong> bölməsinə keçin.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <span class="step-text" data-i18n="step3">Aşağı hissədə qırmızı <strong>Hesabı sil</strong> düyməsinə toxunun.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">4</span>
+          <span class="step-text" data-i18n="step4">Xəbərdarlıq pəncərəsində təsdiq edin — hesabınız və bazadakı bütün məlumatlarınız dərhal silinəcək.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Option 2: Web Request (For Uninstalled Users) -->
+    <section class="card">
+      <h2>
+        <span>🌐</span>
+        <span data-i18n="webTitle">2-ci Yol: Tətbiqi silmisinizsə — Veb üzərindən silmə tələbi</span>
+      </h2>
+      <p data-i18n="webDesc">
+        Tətbiq telefonunuzda yoxdursa, aşağıdakı formanı dolduraraq hesabınızın silinməsi üçün rəsmi tələb göndərə bilərsiniz. Təhlükəsizlik və sahiblik yoxlamasından sonra hesabınız maksimum 7 iş günü ərzində tam silinəcək.
+      </p>
+
+      <form id="deletionForm" class="form-grid" novalidate>
+        <div>
+          <label class="field-label" for="accountEmail" data-i18n="emailFieldLabel">
+            Hesabınıza bağlı Google (Gmail) ünvanı *
+          </label>
+          <input
+            id="accountEmail"
+            type="email"
+            class="text-input"
+            required
+            autocomplete="email"
+            placeholder="məsələn: oyuncu@gmail.com"
+          />
+        </div>
+
+        <div>
+          <label class="field-label" for="playerUsername" data-i18n="usernameFieldLabel">
+            Oyundakı ləqəbiniz (isteğe bağlı)
+          </label>
+          <input
+            id="playerUsername"
+            type="text"
+            class="text-input"
+            maxlength="32"
+            placeholder="məsələn: UstaAli"
+          />
+        </div>
+
+        <div>
+          <label class="field-label" for="reasonNote" data-i18n="noteFieldLabel">
+            Əlavə qeyd (istəyə bağlı)
+          </label>
+          <textarea
+            id="reasonNote"
+            rows="2"
+            class="textarea-input"
+            maxlength="300"
+            placeholder="Əlavə məlumat varsa yaza bilərsiniz..."
+          ></textarea>
+        </div>
+
+        <label class="checkbox-row" for="confirmIrreversible">
+          <input id="confirmIrreversible" type="checkbox" />
+          <span data-i18n="confirmText">
+            Hesabımın, coinlərimin, reytinqimin, statistikamın və bütün oyun məlumatlarımın birdəfəlik silinəcəyini və geri qaytarıla bilməyəcəyini təsdiq edirəm.
+          </span>
+        </label>
+
+        <div class="actions-row">
+          <button type="submit" class="btn-primary" data-i18n="submitBtn">
+            E-poçt ilə Silmə Tələbi Göndər
+          </button>
+          <button type="button" id="copyBtn" class="btn-secondary" data-i18n="copyBtn">
+            Mətni Kopyala
+          </button>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <p class="direct-email-note" data-i18n="directEmailNote">
+          Birbaşa e-poçt göndərmək üçün: <a href="mailto:studiohuseynoff@gmail.com?subject=CAYXANA%20Account%20Deletion%20Request">studiohuseynoff@gmail.com</a> ünvanına hesabınıza bağlı Gmail-dən "Hesabımı sil" başlığı ilə yazın.
+        </p>
+      </form>
+    </section>
+
+    <!-- Data Deletion Scope & Retention -->
+    <section class="card">
+      <h2>
+        <span>🛡️</span>
+        <span data-i18n="scopeTitle">Hansı məlumatlar silinir və saxlanma müddəti</span>
+      </h2>
+      <p data-i18n="scopeDesc">
+        Sorğunuz icra edildikdə aşağıdakı bütün şəxsi və oyun məlumatları tamamilə silinir:
+      </p>
+
+      <div class="data-grid">
+        <div class="data-box deleted">
+          <h3 data-i18n="deletedTitle">Birdəfəlik silinən məlumatlar</h3>
+          <ul>
+            <li data-i18n="del1">Google hesabı bağlantısı və profil məlumatları (ad, avatar, e-poçt qeydi)</li>
+            <li data-i18n="del2">Unikal istifadəçi adı rezervasiyası və ictimai profil</li>
+            <li data-i18n="del3">Bütün coinlər, XP, səviyyə, nailiyyətlər və gündəlik tapşırıqlar</li>
+            <li data-i18n="del4">Liderlər cədvəli xalları, qələbə/məğlubiyyət statistikası</li>
+            <li data-i18n="del5">Dostluq siyahısı, dostluq sorğuları və otaq dəvətləri</li>
+            <li data-i18n="del6">FCM push bildiriş tokenləri, oxunma qeydləri və lokal keş</li>
+          </ul>
+        </div>
+
+        <div class="data-box retained">
+          <h3 data-i18n="retainedTitle">Müddət və qanuni istisnalar</h3>
+          <ul>
+            <li data-i18n="ret1"><strong>Silinmə müddəti:</strong> Tətbiqdən dərhal; veb/e-poçt tələbi ilə təsdiqdən sonra maksimum <strong>7 iş günü</strong>.</li>
+            <li data-i18n="ret2"><strong>Ödəniş qeydləri:</strong> Google Play ödəniş qəbzləri qanuni vergi və saxtakarlığın qarşısının alınması tələblərinə uyğun olaraq Google tərəfindən saxlanıla bilər.</li>
+            <li data-i18n="ret3"><strong>Moderasiya qeydləri:</strong> Qayda pozuntusu və ya şikayət təhlükəsizliyi ilə bağlı texniki jurnal qeydləri şəxsi profilinizdən ayrılmış şəkildə qala bilər.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        © <span id="yearNow"></span> Huseynoff Studio — ÇAYXANA •
+        <a href="https://cayxana.github.io/privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink">Məxfilik Siyasəti</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const SUPPORT_EMAIL = "studiohuseynoff@gmail.com";
+
+      const I18N = {
+        az: {
+          brandSubtitle: "Domino • Şaşki • Uzun Nərd",
+          badgeText: "Hesabın Birdəfəlik Silinməsi",
+          heroTitle: "ÇAYXANA Hesabı və Məlumatların Silinməsi",
+          heroDesc: "Bu rəsmi səhifə Huseynoff Studio tərəfindən hazırlanmış ÇAYXANA (Domino, Şaşki, Uzun Nərd) tətbiqindəki hesabınızı və əlaqəli məlumatlarınızı birdəfəlik silmək üçün nəzərdə tutulub. Hesabın silinməsi müvəqqəti dondurma deyil — bütün profil məlumatlarınız daimi olaraq silinir.",
+          metaAppLabel: "Tətbiq",
+          metaDevLabel: "Tərtibatçı",
+          metaEmailLabel: "Dəstək E-poçtu",
+          inAppTitle: "1-ci Yol: Tətbiq daxilindən dərhal silmək (Tövsiyə olunur)",
+          inAppDesc: "Əgər ÇAYXANA telefonunuzda quraşdırılıbsa, hesabınızı heç bir gözləmə olmadan dərhal tətbiqin içindən silə bilərsiniz:",
+          step1: "ÇAYXANA tətbiqini açın və hesabınıza (Google) daxil olun.",
+          step2: "Alt menyudan <strong>Profil</strong> bölməsinə keçin.",
+          step3: "Aşağı hissədə qırmızı <strong>Hesabı sil</strong> düyməsinə toxunun.",
+          step4: "Xəbərdarlıq pəncərəsində təsdiq edin — hesabınız və bazadakı bütün məlumatlarınız dərhal silinəcək.",
+          webTitle: "2-ci Yol: Tətbiqi silmisinizsə — Veb üzərindən silmə tələbi",
+          webDesc: "Tətbiq telefonunuzda yoxdursa, aşağıdakı formanı dolduraraq hesabınızın silinməsi üçün rəsmi tələb göndərə bilərsiniz. Təhlükəsizlik və sahiblik yoxlamasından sonra hesabınız maksimum 7 iş günü ərzində tam silinəcək.",
+          emailFieldLabel: "Hesabınıza bağlı Google (Gmail) ünvanı *",
+          emailPlaceholder: "məsələn: oyuncu@gmail.com",
+          usernameFieldLabel: "Oyundakı ləqəbiniz (istəyə bağlı)",
+          usernamePlaceholder: "məsələn: UstaAli",
+          noteFieldLabel: "Əlavə qeyd (istəyə bağlı)",
+          notePlaceholder: "Əlavə məlumat varsa yaza bilərsiniz...",
+          confirmText: "Hesabımın, coinlərimin, reytinqimin, statistikamın və bütün oyun məlumatlarımın birdəfəlik silinəcəyini və geri qaytarıla bilməyəcəyini təsdiq edirəm.",
+          submitBtn: "E-poçt ilə Silmə Tələbi Göndər",
+          copyBtn: "Mətni Kopyala",
+          directEmailNote: 'Birbaşa e-poçt göndərmək üçün: <a href="mailto:studiohuseynoff@gmail.com?subject=CAYXANA%20Account%20Deletion%20Request">studiohuseynoff@gmail.com</a> ünvanına hesabınıza bağlı Gmail-dən "Hesabımı sil" başlığı ilə yazın.',
+          scopeTitle: "Hansı məlumatlar silinir və saxlanma müddəti",
+          scopeDesc: "Sorğunuz icra edildikdə aşağıdakı bütün şəxsi və oyun məlumatları tamamilə silinir:",
+          deletedTitle: "Birdəfəlik silinən məlumatlar",
+          del1: "Google hesabı bağlantısı və profil məlumatları (ad, avatar, e-poçt qeydi)",
+          del2: "Unikal istifadəçi adı rezervasiyası və ictimai profil",
+          del3: "Bütün coinlər, XP, səviyyə, nailiyyətlər və gündəlik tapşırıqlar",
+          del4: "Liderlər cədvəli xalları, qələbə/məğlubiyyət statistikası",
+          del5: "Dostluq siyahısı, dostluq sorğuları və otaq dəvətləri",
+          del6: "FCM push bildiriş tokenləri, oxunma qeydləri və lokal keş",
+          retainedTitle: "Müddət və qanuni istisnalar",
+          ret1: "<strong>Silinmə müddəti:</strong> Tətbiqdən dərhal; veb/e-poçt tələbi ilə təsdiqdən sonra maksimum <strong>7 iş günü</strong>.",
+          ret2: "<strong>Ödəniş qeydləri:</strong> Google Play ödəniş qəbzləri qanuni vergi və saxtakarlığın qarşısının alınması tələblərinə uyğun olaraq Google tərəfindən saxlanıla bilər.",
+          ret3: "<strong>Moderasiya qeydləri:</strong> Qayda pozuntusu və ya şikayət təhlükəsizliyi ilə bağlı texniki jurnal qeydləri şəxsi profilinizdən ayrılmış şəkildə qala bilər.",
+          privacyLink: "Məxfilik Siyasəti",
+          errEmail: "Zəhmət olmasa hesabınıza bağlı düzgün Gmail/e-poçt ünvanını daxil edin.",
+          errConfirm: "Davam etmək üçün hesabın birdəfəlik silinməsini təsdiqləyən xananı işarələyin.",
+          okOpenedMail: "E-poçt proqramınız hazır mətnlə açıldı. Göndər düyməsinə basaraq tələbi tamamlayın (açılmadısa 'Mətni Kopyala' edib studiohuseynoff@gmail.com ünvanına göndərin).",
+          okCopied: "Silmə sorğusu mətni kopyalandı! İndi studiohuseynoff@gmail.com ünvanına göndərə bilərsiniz."
+        },
+        en: {
+          brandSubtitle: "Domino • Checkers • Backgammon",
+          badgeText: "Permanent Account Deletion",
+          heroTitle: "ÇAYXANA Account & Data Deletion",
+          heroDesc: "This official page explains how to permanently delete your account and associated personal data from the ÇAYXANA (Domino, Checkers, Backgammon) Android app published by Huseynoff Studio. Deletion is permanent and cannot be undone (accounts are never merely frozen).",
+          metaAppLabel: "App",
+          metaDevLabel: "Developer",
+          metaEmailLabel: "Support Email",
+          inAppTitle: "Option 1: Delete Immediately Inside the App (Recommended)",
+          inAppDesc: "If ÇAYXANA is currently installed on your device, you can delete your account immediately without waiting:",
+          step1: "Open ÇAYXANA and sign in with your Google account.",
+          step2: "Open the <strong>Profile</strong> tab from the bottom navigation bar.",
+          step3: "Scroll down and tap the red <strong>Delete Account</strong> button.",
+          step4: "Confirm in the warning dialog — your account and all cloud/local data will be erased immediately.",
+          webTitle: "Option 2: Web Deletion Request (If You Uninstalled the App)",
+          webDesc: "If you no longer have the app installed, fill out the request form below to submit an account deletion request. After ownership verification, your account and data will be permanently deleted within 7 business days.",
+          emailFieldLabel: "Google (Gmail) Address Linked to Your Account *",
+          emailPlaceholder: "e.g. player@gmail.com",
+          usernameFieldLabel: "In-Game Username (Optional)",
+          usernamePlaceholder: "e.g. UstaAli",
+          noteFieldLabel: "Additional Note (Optional)",
+          notePlaceholder: "Any extra details...",
+          confirmText: "I confirm that my account, coins, rating, statistics, and all game progress will be permanently deleted and cannot be recovered.",
+          submitBtn: "Send Deletion Request via Email",
+          copyBtn: "Copy Request Text",
+          directEmailNote: 'Or email directly: <a href="mailto:studiohuseynoff@gmail.com?subject=CAYXANA%20Account%20Deletion%20Request">studiohuseynoff@gmail.com</a> from your registered Gmail address with subject "Delete My Account".',
+          scopeTitle: "Data Deleted & Retention Policy",
+          scopeDesc: "When your deletion request is processed, the following data is permanently erased:",
+          deletedTitle: "Permanently Deleted Data",
+          del1: "Google account link and profile details (display name, avatar, email record)",
+          del2: "Unique username reservation and public player profile",
+          del3: "All coins, XP, level progress, achievements, and daily missions",
+          del4: "Leaderboard points and win/loss match statistics",
+          del5: "Friends list, pending friend requests, and room invites",
+          del6: "FCM push notification tokens, read receipts, and local app cache",
+          retainedTitle: "Timeline & Legal Exceptions",
+          ret1: "<strong>Deletion timeline:</strong> Instant inside the app; within <strong>7 business days</strong> for verified web/email requests.",
+          ret2: "<strong>Purchase records:</strong> Google Play billing receipts may be retained by Google as required by tax and fraud-prevention laws.",
+          ret3: "<strong>Safety & moderation logs:</strong> Abuse/report logs required for platform safety may be kept in anonymized form decoupled from your deleted profile.",
+          privacyLink: "Privacy Policy",
+          errEmail: "Please enter a valid email address linked to your account.",
+          errConfirm: "Please check the confirmation box acknowledging permanent deletion.",
+          okOpenedMail: "Your email app was opened with a pre-filled deletion request. Send it to complete your request (or use 'Copy Request Text' and send to studiohuseynoff@gmail.com).",
+          okCopied: "Deletion request text copied! Please send it to studiohuseynoff@gmail.com."
+        },
+        tr: {
+          brandSubtitle: "Domino • Dama • Uzun Tavla",
+          badgeText: "Kalıcı Hesap Silme",
+          heroTitle: "ÇAYXANA Hesap ve Veri Silme",
+          heroDesc: "Bu resmi sayfa, Huseynoff Studio tarafından geliştirilen ÇAYXANA (Domino, Dama, Uzun Tavla) uygulamasındaki hesabınızı ve ilişkili verilerinizi kalıcı olarak silmeniz içindir. Silme işlemi kalıcıdır, hesap dondurma değildir.",
+          metaAppLabel: "Uygulama",
+          metaDevLabel: "Geliştirici",
+          metaEmailLabel: "Destek E-postası",
+          inAppTitle: "1. Yol: Uygulama İçinden Anında Silme (Önerilen)",
+          inAppDesc: "ÇAYXANA cihazınızda yüklüyse hesabınızı beklemeden anında silebilirsiniz:",
+          step1: "ÇAYXANA uygulamasını açın ve Google hesabınızla giriş yapın.",
+          step2: "Alt menüden <strong>Profil</strong> sekmesine gidin.",
+          step3: "Alt kısımdaki kırmızı <strong>Hesabı Sil</strong> butonuna dokunun.",
+          step4: "Uyarı penceresinde onaylayın — hesabınız ve tüm verileriniz anında silinecektir.",
+          webTitle: "2. Yol: Uygulamayı Sildiyseniz — Web Üzerinden Silme Talebi",
+          webDesc: "Uygulama cihazınızda yüklü değilse aşağıdaki formu doldurarak hesap silme talebi gönderebilirsiniz. Doğrulama sonrası hesabınız en geç 7 iş günü içinde tamamen silinir.",
+          emailFieldLabel: "Hesabınıza Bağlı Google (Gmail) Adresi *",
+          emailPlaceholder: "örnek: oyuncu@gmail.com",
+          usernameFieldLabel: "Oyun İçi Kullanıcı Adınız (İsteğe bağlı)",
+          usernamePlaceholder: "örnek: UstaAli",
+          noteFieldLabel: "Ek Not (İsteğe bağlı)",
+          notePlaceholder: "Varsa eklemek istediğiniz bilgi...",
+          confirmText: "Hesabımın, altınlarımın, reytingimin, istatistiklerimin ve tüm oyun verilerimin kalıcı olarak silineceğini ve geri alınamayacağını onaylıyorum.",
+          submitBtn: "E-posta ile Silme Talebi Gönder",
+          copyBtn: "Metni Kopyala",
+          directEmailNote: 'Doğrudan e-posta göndermek için: <a href="mailto:studiohuseynoff@gmail.com?subject=CAYXANA%20Account%20Deletion%20Request">studiohuseynoff@gmail.com</a> adresine kayıtlı Gmail hesabınızdan yazın.',
+          scopeTitle: "Silinen Veriler ve Saklama Süresi",
+          scopeDesc: "Silme talebiniz işlendiğinde aşağıdaki tüm veriler kalıcı olarak silinir:",
+          deletedTitle: "Kalıcı Olarak Silinen Veriler",
+          del1: "Google hesap bağlantısı ve profil bilgileri (kullanıcı adı, avatar, e-posta)",
+          del2: "Kullanıcı adı rezervasyonu ve herkese açık profil",
+          del3: "Tüm altınlar, XP, seviye, başarımlar ve günlük görevler",
+          del4: "Liderlik tablosu puanları ve galibiyet/mağlubiyet istatistikleri",
+          del5: "Arkadaş listesi, arkadaşlık istekleri ve oda davetleri",
+          del6: "FCM bildirim token'ları, okundu kayıtları ve yerel önbellek",
+          retainedTitle: "Süre ve Yasal İstisnalar",
+          ret1: "<strong>Silme süresi:</strong> Uygulama içinden anında; web/e-posta talebiyle doğrulama sonrası en geç <strong>7 iş günü</strong>.",
+          ret2: "<strong>Ödeme kayıtları:</strong> Google Play satın alma kayıtları vergi ve dolandırıcılık önleme yasaları gereği Google tarafından saklanabilir.",
+          ret3: "<strong>Güvenlik kayıtları:</strong> Kural ihlali veya şikayet güvenliği kayıtları silinen profilinizden bağımsız anonim şekilde tutulabilir.",
+          privacyLink: "Gizlilik Politikası",
+          errEmail: "Lütfen hesabınıza bağlı geçerli bir Gmail/e-posta adresi girin.",
+          errConfirm: "Devam etmek için kalıcı silme onay kutusunu işaretleyin.",
+          okOpenedMail: "E-posta uygulamanız hazır metinle açıldı. Gönder butonuna basarak işlemi tamamlayın.",
+          okCopied: "Silme talebi metni kopyalandı! Şimdi studiohuseynoff@gmail.com adresine gönderebilirsiniz."
+        },
+        ru: {
+          brandSubtitle: "Домино • Шашки • Длинные нарды",
+          badgeText: "Полное удаление аккаунта",
+          heroTitle: "Удаление аккаунта и данных ÇAYXANA",
+          heroDesc: "Эта официальная страница предназначена для безвозвратного удаления вашего аккаунта и связанных данных в приложении ÇAYXANA (разработчик Huseynoff Studio). Удаление является окончательным, а не временной блокировкой.",
+          metaAppLabel: "Приложение",
+          metaDevLabel: "Разработчик",
+          metaEmailLabel: "Email поддержки",
+          inAppTitle: "Способ 1: Мгновенное удаление в приложении (Рекомендуется)",
+          inAppDesc: "Если приложение ÇAYXANA установлено на вашем устройстве, вы можете удалить аккаунт мгновенно:",
+          step1: "Откройте ÇAYXANA и войдите в свой аккаунт Google.",
+          step2: "Перейдите во вкладку <strong>Профиль</strong> в нижнем меню.",
+          step3: "Нажмите красную кнопку <strong>Удалить аккаунт</strong> внизу экрана.",
+          step4: "Подтвердите действие — аккаунт и все данные будут удалены немедленно.",
+          webTitle: "Способ 2: Если приложение удалено — Запрос через веб-форму",
+          webDesc: "Если приложения больше нет на телефоне, заполните форму ниже для отправки официального запроса. После подтверждения владения аккаунтом все данные будут удалены в течение 7 рабочих дней.",
+          emailFieldLabel: "Адрес Google (Gmail), привязанный к аккаунту *",
+          emailPlaceholder: "например: player@gmail.com",
+          usernameFieldLabel: "Игровой никнейм (необязательно)",
+          usernamePlaceholder: "например: UstaAli",
+          noteFieldLabel: "Дополнительный комментарий (необязательно)",
+          notePlaceholder: "Дополнительные сведения...",
+          confirmText: "Я подтверждаю, что мой аккаунт, монеты, рейтинг, статистика и весь игровой прогресс будут безвозвратно удалены.",
+          submitBtn: "Отправить запрос по Email",
+          copyBtn: "Скопировать текст",
+          directEmailNote: 'Или напишите напрямую на <a href="mailto:studiohuseynoff@gmail.com?subject=CAYXANA%20Account%20Deletion%20Request">studiohuseynoff@gmail.com</a> с вашего привязанного Gmail.',
+          scopeTitle: "Удаляемые данные и сроки",
+          scopeDesc: "После обработки запроса безвозвратно удаляются следующие данные:",
+          deletedTitle: "Безвозвратно удаляемые данные",
+          del1: "Привязка к Google-аккаунту и данные профиля (имя, аватар, email)",
+          del2: "Резерв уникального имени пользователя и публичный профиль",
+          del3: "Все монеты, XP, уровень, достижения и ежедневные задания",
+          del4: "Очки рейтинга и статистика побед/поражений",
+          del5: "Список друзей, заявки в друзья и приглашения в комнаты",
+          del6: "FCM push-токены, статусы уведомлений и локальный кэш",
+          retainedTitle: "Сроки и исключения",
+          ret1: "<strong>Срок удаления:</strong> Мгновенно в приложении; до <strong>7 рабочих дней</strong> при запросе через веб/email.",
+          ret2: "<strong>Платежи:</strong> Чеки Google Play могут храниться компанией Google согласно налоговому законодательству и правилам безопасности.",
+          ret3: "<strong>Журналы модерации:</strong> Технические записи жалоб для безопасности платформы могут храниться в обезличенном виде без привязки к профилю.",
+          privacyLink: "Политика конфиденциальности",
+          errEmail: "Пожалуйста, введите корректный email, привязанный к аккаунту.",
+          errConfirm: "Пожалуйста, отметьте флажок подтверждения безвозвратного удаления.",
+          okOpenedMail: "Открыто почтовое приложение с готовым письмом. Нажмите «Отправить» для завершения.",
+          okCopied: "Текст запроса скопирован! Отправьте его на studiohuseynoff@gmail.com."
+        }
+      };
+
+      let currentLang = "az";
+
+      function applyLang(lang) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+        document.getElementById("accountEmail").placeholder = dict.emailPlaceholder;
+        document.getElementById("playerUsername").placeholder = dict.usernamePlaceholder;
+        document.getElementById("reasonNote").placeholder = dict.notePlaceholder;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLang(btn.getAttribute("data-lang"));
+          hideStatus();
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = (params.get("lang") || "").toLowerCase();
+      if (I18N[queryLang]) {
+        applyLang(queryLang);
+      } else {
+        applyLang("az");
+      }
+
+      document.getElementById("yearNow").textContent = String(new Date().getFullYear());
+
+      const statusBanner = document.getElementById("statusBanner");
+      function showStatus(msg, isError) {
+        statusBanner.textContent = msg;
+        statusBanner.className = "status-banner " + (isError ? "error" : "success");
+      }
+      function hideStatus() {
+        statusBanner.textContent = "";
+        statusBanner.className = "status-banner";
+      }
+
+      function buildPayload() {
+        const dict = I18N[currentLang];
+        const email = document.getElementById("accountEmail").value.trim();
+        const username = document.getElementById("playerUsername").value.trim();
+        const note = document.getElementById("reasonNote").value.trim();
+        const confirmed = document.getElementById("confirmIrreversible").checked;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showStatus(dict.errEmail, true);
+          return null;
+        }
+        if (!confirmed) {
+          showStatus(dict.errConfirm, true);
+          return null;
+        }
+
+        const subject = `CAYXANA Account Deletion Request - ${email}`;
+        const body = [
+          "Hello Huseynoff Studio Support,",
+          "",
+          "I request the permanent deletion of my ÇAYXANA (com.huseynoff.cayxana) account and all associated data:",
+          `- Account Google Email: ${email}`,
+          `- In-game Username: ${username || "(not specified)"}`,
+          `- Additional Note: ${note || "(none)"}`,
+          "- Confirmation: I understand this deletion is permanent and irreversible.",
+          "",
+          `Requested on: ${new Date().toISOString()}`
+        ].join("\n");
+
+        return { subject, body };
+      }
+
+      document.getElementById("deletionForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const payload = buildPayload();
+        if (!payload) return;
+        const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+        window.location.href = mailtoUrl;
+        showStatus(I18N[currentLang].okOpenedMail, false);
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async function () {
+        const payload = buildPayload();
+        if (!payload) return;
+        const fullText = `To: ${SUPPORT_EMAIL}\nSubject: ${payload.subject}\n\n${payload.body}`;
+        try {
+          await navigator.clipboard.writeText(fullText);
+          showStatus(I18N[currentLang].okCopied, false);
+        } catch (_err) {
+          showStatus(fullText, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
